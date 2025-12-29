@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tender RAG Demo</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        button { padding: 10px 20px; margin-top: 10px; }
+        .result { margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+<h2>Tender Intelligence Demo</h2>
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="files" multiple accept=".pdf"><br><br>
+    <button type="submit">Upload & Analyze</button>
+</form>
+
+{% if result %}
+<div class="result">
+    <h3>Indicator: {{ result.indicator }}</h3>
+    <h4>Summary</h4>
+    <p>{{ result.summary }}</p>
+
+    <h4>Key Questions</h4>
+    {% for q, a in result.questions.items() %}
+        <b>{{ q }}</b>
+        <p>{{ a }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+</body>
+</html>

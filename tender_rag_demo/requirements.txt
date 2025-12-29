@@ -1,0 +1,6 @@
+flask
+pypdf
+faiss-cpu
+google-generativeai
+python-dotenv
+numpy
